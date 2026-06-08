@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple web</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial,sans-serif;
+    }
+    boby{
+        background-color: aliceblue;
+    }
+    header{
+        background: rgb(242, 242, 114);
+        padding-left: 30px;
+        padding-right: 40px;
+        padding-bottom: 20px;
+        padding-top: 20px;
+        display: grid;
+        align-items: center;
+        gap: 55px;
+        grid-template-columns: 1fr auto auto;
+    }
+    .logo{
+        color: rgb(37, 137, 224);
+        font-size: 30px;
+        font-weight: bold;
+
+    }
+    nav{
+        display: grid;
+        gap:20px;
+        grid-template-columns: repeat(5, auto);
+    }
+    nav a{
+        color: #000;
+        text-decoration: none;
+        border: hidden;
+        border-radius: 3px;
+        background-color: aliceblue;
+        padding: 15px;
+        transition: 0.3s;
+    }
+    nav a:hover{
+        background-color: aqua;
+        color: red;
+    }
+
+</style>
+<body>
+    <header>
+        <div class="logo">My Website </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Service</a>
+            <a href="#">Portfolio</a>
+            <a href="#">Contact</a>
+        </nav>
+        <button class="Header-btn"> Get Started</button>
+    </header>
+</body>
+</html>

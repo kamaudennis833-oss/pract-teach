@@ -1,0 +1,31 @@
+body{
+    background-color: aliceblue;
+}
+.header-1{
+    background-color: rgb(233, 161, 73);
+    color: #000;
+    height: 70px;
+    text-align: center;
+}
+.header-1 ul{
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+    padding: 15px;
+    color: white;
+}
+.shoe{
+    width: 200px;
+    display: inline-block;
+    border: chartreuse solid;
+    padding: 20px 20px 20px 20px;
+}
+.shoe img{
+    padding-bottom: 0%;
+    width: 70%;
+    margin-bottom: 0%;
+}
+.shoe p{
+    margin-top: 0px;
+}
+

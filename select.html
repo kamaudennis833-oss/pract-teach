@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Full HTML + CSS Practice</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* ================= GLOBAL ================= */
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f7fa;
+            color:#333;
+            line-height:1.6;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            background:#0f172a;
+            color:white;
+
+            padding:20px 8%;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .menu{
+            display:flex;
+            gap:25px;
+        }
+
+        .menu div{
+            cursor:pointer;
+        }
+
+        .menu div:hover{
+            color:gold;
+        }
+
+
+
+        /* ================= HERO ================= */
+
+        .hero{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:60px 8%;
+            background:white;
+        }
+
+        .hero-text{
+            width:50%;
+        }
+
+        .hero-text h1{
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        .hero-text p{
+            margin-bottom:20px;
+        }
+
+        .btn{
+            padding:12px 25px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        .hero img{
+            width:400px;
+            border-radius:20px;
+        }
+
+
+
+        /* ================= HEADINGS ================= */
+
+        .section-title{
+            text-align:center;
+            margin-top:50px;
+            margin-bottom:30px;
+            font-size:32px;
+        }
+
+
+
+        /* ================= CARDS ================= */
+
+        .cards{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+
+            padding:0 8%;
+        }
+
+        .card{
+            flex:1;
+            min-width:250px;
+
+            background:white;
+            padding:25px;
+
+            border-radius:15px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        }
+
+        .card h3{
+            margin-bottom:15px;
+        }
+
+
+
+        /* ================= LISTS ================= */
+
+        .lists{
+            padding:40px 8%;
+            display:flex;
+            gap:50px;
+        }
+
+        ul,
+        ol{
+            margin-left:20px;
+        }
+
+
+
+        /* ================= FORM ================= */
+
+        form{
+            max-width:600px;
+            margin:auto;
+
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+
+            padding:30px;
+            background:white;
+
+            border-radius:20px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        }
+
+        input,
+        select,
+        textarea{
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+
+
+        /* ================= TABLE ================= */
+
+        table{
+            width:85%;
+            margin:40px auto;
+
+            border-collapse:collapse;
+
+            background:white;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        th,
+        td{
+            padding:15px;
+            border:1px solid #ddd;
+            text-align:left;
+        }
+
+
+
+        /* ================= MEDIA ================= */
+
+        .media{
+            text-align:center;
+            padding:30px;
+        }
+
+        audio,
+        video{
+            margin:15px;
+        }
+
+
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            text-align:center;
+            padding:25px;
+
+            background:#0f172a;
+            color:white;
+
+            margin-top:50px;
+        }
+
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .hero{
+                flex-direction:column;
+                gap:30px;
+                text-align:center;
+            }
+
+            .hero-text{
+                width:100%;
+            }
+
+            .hero img{
+                width:100%;
+            }
+
+            .lists{
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            MySite
+        </div>
+
+        <div class="menu">
+            <div>Home</div>
+            <div>About</div>
+            <div>Services</div>
+            <div>Contact</div>
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Learn HTML + CSS
+            </h1>
+
+            <p>
+                Build responsive websites using flexbox.
+            </p>
+
+            <button class="btn">
+                Get Started
+            </button>
+
+        </div>
+
+        <img src="https://picsum.photos/500/300">
+
+    </section>
+
+
+
+    <!-- CARDS -->
+
+    <h2 class="section-title">
+        Our Services
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Structure of webpages.</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Styling websites beautifully.</p>
+        </div>
+
+        <div class="card">
+            <h3>Flexbox</h3>
+            <p>Responsive layouts.</p>
+        </div>
+
+    </div>
+
+
+
+    <!-- LISTS -->
+
+    <div class="lists">
+
+        <div>
+
+            <h3>Skills</h3>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>Steps</h3>
+
+            <ol>
+                <li>Learn</li>
+                <li>Practice</li>
+                <li>Build</li>
+            </ol>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FORM -->
+
+    <h2 class="section-title">
+        Contact Form
+    </h2>
+
+    <form>
+
+        <input type="text" placeholder="Name">
+
+        <input type="email" placeholder="Email">
+
+        <input type="password" placeholder="Password">
+
+        <select>
+            <option>Kenya</option>
+            <option>Uganda</option>
+            <option>Tanzania</option>
+        </select>
+
+        <textarea rows="5" placeholder="Message"></textarea>
+
+        <button class="btn">
+            Submit
+        </button>
+
+    </form>
+
+
+
+    <!-- TABLE -->
+
+    <h2 class="section-title">
+        Students
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Country</th>
+        </tr>
+
+        <tr>
+            <td>Dennis</td>
+            <td>20</td>
+            <td>Kenya</td>
+        </tr>
+
+        <tr>
+            <td>John</td>
+            <td>25</td>
+            <td>Uganda</td>
+        </tr>
+
+    </table>
+
+
+
+    <!-- MEDIA -->
+
+    <div class="media">
+
+        <audio controls></audio>
+
+        <br>
+
+        <video width="300" controls></video>
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Copyright 2026
+    </footer>
+
+
+</body>
+</html>

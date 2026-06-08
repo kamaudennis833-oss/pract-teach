@@ -1,0 +1,8 @@
+body{
+    background-color: rgb(124, 223, 124);
+}
+.form{
+    border: black solid;
+    padding-left: 100px;
+    margin-top: 200px;
+}

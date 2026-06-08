@@ -1,0 +1,17 @@
+body {
+    background-image: url(image/download.jpg);
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    padding: 0;
+}
+
+.whr p {
+    text-align: center;
+}
+
+.login-1 {
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+}
