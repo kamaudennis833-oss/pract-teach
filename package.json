@@ -1,0 +1,20 @@
+{
+  "name": "prac-teach",
+  "version": "1.0.0",
+  "main": "function.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamaudennis833-oss/pract-teach.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kamaudennis833-oss/pract-teach/issues"
+  },
+  "homepage": "https://github.com/kamaudennis833-oss/pract-teach#readme",
+  "description": ""
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart with Popup Payment</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            max-width:900px;
+            margin:20px auto;
+        }
+
+        .product{
+            border:1px solid #ddd;
+            padding:15px;
+            margin:10px 0;
+            border-radius:8px;
+        }
+
+        button{
+            padding:10px 15px;
+            cursor:pointer;
+        }
+
+        #cart{
+            margin-top:30px;
+            border-top:2px solid #000;
+            padding-top:20px;
+        }
+
+        .cart-item{
+            display:flex;
+            justify-content:space-between;
+            padding:5px 0;
+        }
+
+        /* Modal */
+        .modal{
+            display:none;
+            position:fixed;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+        }
+
+        .modal-content{
+            background:#fff;
+            width:400px;
+            padding:20px;
+            border-radius:10px;
+            margin:100px auto;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+        }
+
+        .close{
+            float:right;
+            cursor:pointer;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        #message{
+            margin-top:15px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛒 Shopping Cart</h1>
+
+<div class="product">
+    <h3>Laptop</h3>
+    <p>Price: $500</p>
+    <button onclick="addToCart('Laptop',500)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <h3>Phone</h3>
+    <p>Price: $300</p>
+    <button onclick="addToCart('Phone',300)">Add to Cart</button>
+</div>
+
+<div class="product">
+    <h3>Headphones</h3>
+    <p>Price: $50</p>
+    <button onclick="addToCart('Headphones',50)">Add to Cart</button>
+</div>
+
+<div id="cart">
+
+    <h2>Cart</h2>
+
+    <div id="cart-items"></div>
+
+    <h3>Total: $<span id="total">0</span></h3>
+
+    <button onclick="openPayment()">
+        Pay Now
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closePayment()">&times;</span>
+
+        <h2>Payment</h2>
+
+        <form id="paymentForm">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>CVV</label>
+                <input type="password" maxlength="3" required>
+            </div>
+
+            <button type="submit">
+                Pay $<span id="payAmount">0</span>
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+/* Add product */
+function addToCart(name, price){
+    cart.push({name, price});
+    total += price;
+    displayCart();
+}
+
+/* Display cart */
+function displayCart(){
+    let html = "";
+
+    cart.forEach(item => {
+        html += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <span>$${item.price}</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("cart-items").innerHTML = html;
+    document.getElementById("total").innerText = total;
+}
+
+/* Open payment modal */
+function openPayment(){
+    if(total === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    document.getElementById("paymentModal").style.display = "block";
+    document.getElementById("payAmount").innerText = total;
+}
+
+/* Close modal */
+function closePayment(){
+    document.getElementById("paymentModal").style.display = "none";
+}
+
+/* Fake payment using Promise */
+document.getElementById("paymentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    fakePayment(total)
+        .then(msg => {
+            document.getElementById("message").innerText = msg;
+            cart = [];
+            total = 0;
+            displayCart();
+            closePayment();
+        })
+        .catch(err => {
+            document.getElementById("message").innerText = err;
+        });
+});
+
+/* Promise simulation */
+function fakePayment(amount){
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+
+            if(amount > 0){
+                resolve("Payment Successful ✔");
+            } else {
+                reject("Payment Failed ❌");
+            }
+
+        }, 2000);
+
+    });
+}
+
+</script>
+
+</body>
+</html>

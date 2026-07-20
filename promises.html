@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="output"></div>
+
+<script>
+    const num = 11;
+
+    const promise1 = new Promise((resolve, reject) => {
+        if (num == 10) {
+            resolve('The value of the number is 10 <br>');
+        } else {
+            setTimeout(() => {
+                reject('The value of the number is not 10 <br>');
+            }, 2000);
+        }
+    });
+
+    promise1
+        .then((message) => {
+            document.getElementById('output').innerHTML += message;
+        })
+        .catch((message) => {
+            document.getElementById('output').innerHTML += "Inside the catch() method.<br>";
+            document.getElementById('output').innerHTML += message;
+        });
+</script>
+
+</body>
+</html>

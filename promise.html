@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Promise Example</title>
+</head>
+<body>
+
+<h2>Student Information</h2>
+<button onclick="loadStudent()">Load Student</button>
+
+<p id="output"></p>
+
+<script>
+function loadStudent() {
+
+    document.getElementById("output").innerHTML = "Loading...";
+
+    const studentPromise = new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+            const student = {
+                name: "John",
+                course: "Web Development"
+            };
+
+            resolve(student);
+        }, 3000);
+
+    });
+
+    studentPromise
+        .then(student => {
+            document.getElementById("output").innerHTML =
+                `Name: ${student.name}<br>
+                 Course: ${student.course}`;
+        })
+        .catch(error => {
+            document.getElementById("output").innerHTML = error;
+        });
+}
+</script>
+
+</body>
+</html>

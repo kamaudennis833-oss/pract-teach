@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Object + DOM Example</title>
+</head>
+<body>
+
+    <h2 id="title">Click button to show student</h2>
+    <p id="info"></p>
+
+    <button onclick="showStudent()">Show Student</button>
+
+    <hr>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="showUser()">Submit</button>
+
+    <p id="result"></p>
+
+<script>
+    let person=["hello","wow"]
+
+    // OBJECT + DOM EXAMPLE
+    function showStudent() {
+
+        let student = {
+            name: "John",
+            age: 20,
+            course: "JavaScript"
+        };
+
+        document.getElementById("title").innerHTML = student.name;
+
+        document.getElementById("info").innerHTML =
+    `Age: ${student.age} ${person[1]} | Course: ${student.course}`;
+    }
+
+
+    // INPUT + OBJECT EXAMPLE
+    function showUser() {
+
+        let user = {
+            name: document.getElementById("name").value
+        };
+
+        if (user.name === "") {
+            document.getElementById("result").innerHTML =
+                "Please enter your name";
+        } else {
+            document.getElementById("result").innerHTML =`${person[0]}
+            Hello  ${ user.name};`
+        }
+    }
+
+</script>
+
+</body>
+</html>

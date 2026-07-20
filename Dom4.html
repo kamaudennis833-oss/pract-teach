@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>calculate</p>
+    <input id="one">
+    <input id="two">
+    <input id="operator" placeholder="enter operator">
+    <p id="results"></p>
+    <button onclick="calculate()">sum</button>
+    <script>
+         function calculate(){
+            let num1=Number(document.getElementById("one").value);
+            
+            let num2=Number(document.getElementById("two").value);
+            let operator=document.getElementById("operator").value;
+            let answer;
+            
+
+           
+        
+            else if(operator==="*"){
+                answer=num1*num2;
+            }
+            else{
+                "syntax error"
+            }
+            
+
+
+       document.getElementById("results").innerHTML=answer;
+
+        }
+    </script>
+   
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>day1</title>
+</head>
+<body>
+    <!--
+    <p id="one"> Africa has 54 countries</p>
+    <p id="two"> first web</p>
+    <p id="three">fun day</p> 
+    <p id="four">fun day</p>
+    <p id="five">fun day</p> 
+-->
+    <p id="res"> </p>
+    <p id="f" class="jsw"></p>
+
+    <div>
+        <span>calculate</span>
+        <label>enter number 1</label><br>
+        <input id="two5" placeholder="enter number 1"><br>
+        <input id="three5" placeholder="enter number 2"><br>
+        <input id="operator" placeholder="enter operator"><br>
+        <button onclick="cal()">calculate</button>
+
+    </div>
+    <script>
+        function cal(){
+            let n1=parseFloat(document.getElementById("two5").value);
+            let n2=parseFloat(document.getElementById("three5").value);
+            let operator=document.getElementById("operator").value;
+            let answer;
+
+            if(operator==="+"){
+                answer=n1+n2;
+            }
+            else if(operator==="-"){
+                answer=n1-n2;
+            }
+            else if(operator==="*"){
+                answer=n1*n2;
+            }
+            else if(operator==="/"){
+                answer=n1/n2;
+            }
+            else{
+                answer="no operator";
+            }
+           console.log(answer);
+           return answer;
+           document.querySelector(".jsw").innerHTML=answer+" is the answer";
+        document.getElementById("f").innerHTML=answer;
+            }
+          
+       
+        /*
+
+        document.getElementById("one").innerText = "GOOD MORNING"; 
+        document.getElementById("two").innerText = "MICROSOFT";
+        document.getElementById("three").innerText = "PRINCE";
+        document.getElementById("four").innerText = "LOVE CODINING";
+        document.getElementById("five").innerText = "HEY";*/
+    </script>
+      
+</body>
+</html>

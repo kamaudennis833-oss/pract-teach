@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Styled Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 500px;
+        }
+
+        #test {
+            width: 100%;
+            height: 120px;
+            background-color: red;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #btnChange {
+            background: #007bff;
+            color: white;
+        }
+
+        #btnReset {
+            background: #28a745;
+            color: white;
+        }
+
+        #btnPage {
+            background: orange;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body id="bod2">
+
+<div class="container">
+
+    <div id="test"></div>
+
+    <button id="btnChange">Change Box Color</button>
+    <button id="btnReset">Reset Box Color</button>
+    <button id="btnPage">Change Page Color</button>
+    <button id="btnPag1">Change Page Reset</button>
+
+</div>
+
+<script>
+    const box2 = document.getElementById("test");
+
+    document.getElementById("btnChange")
+    .addEventListener("click", function () {
+        box2.style.backgroundColor = "blue";
+    });
+
+    document.getElementById("btnReset")
+    .addEventListener("click", function () {
+        box2.style.backgroundColor = "red";
+    });
+
+    document.getElementById("btnPage")
+    .addEventListener("click", function () {
+        document.body.style.backgroundColor = "#222";
+    });
+    document.getElementById("btnPag1")
+    .addEventListener("click", function () {
+        document.body.style.backgroundColor = "white";
+    });
+    
+</script>
+
+</body>
+</html>

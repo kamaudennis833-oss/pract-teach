@@ -1,2 +1,8 @@
-sum=2+3;
-console.log(sum)
+function greet(name){
+    console.log("hello" + name);
+}
+function processorUser(callback){
+    let name="denis";
+    callback(name);
+}
+processorUser(greet);

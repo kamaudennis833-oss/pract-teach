@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .cart-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .cart-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .cart-box {
+            background: white;
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 25px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Products will appear here -->
+    <div class="js-product"></div>
+
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 View Cart
+    </button>
+
+
+    <!-- Cart Popup -->
+    <div id="cartPopup" class="cart-popup">
+
+        <div class="cart-box">
+
+            <span class="close" onclick="closeCart()">
+                ×
+            </span>
+
+            <h2>Shopping Cart</h2>
+
+            <h3 id="total"></h3>
+
+            <div class="carts"></div>
+
+        </div>
+
+    </div>
+
+
+    <script type="module" src="generate3.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<style>
+    body{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        max-width:300px;
+        margin:auto;
+        align-items:center;
+    }
+    .btn-1{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        width:100%;
+    }
+</style>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<input type="number" id="num1" placeholder="Number 1">
+<input type="number" id="num2" placeholder="Number 2">
+
+<br><br>
+<div class="btn-1"> 
+    <button onclick="add()">Add</button>
+    <button onclick="sub()">Subtract</button> 
+    <button onclick="mul()">Multiply</button>
+    <button onclick="div()">Divide</button>
+</div>
+
+<p id="result"></p>
+
+<script>
+
+function add() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").innerHTML = a + b;
+}
+
+function sub() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").innerHTML = a - b;
+}
+
+function mul() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+    document.getElementById("result").innerHTML = a * b;
+}
+
+function div() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+
+    if (b === 0) {
+        document.getElementById("result").innerHTML = "Cannot divide by 0";
+    } else {
+        document.getElementById("result").innerHTML = a / b;
+    }
+}
+
+</script>
+
+</body>
+</html>

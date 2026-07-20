@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+         color:black ;
+         width: 600px; ;
+         height: 100px;
+         background-color:red;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div id="square">changing color</div><br>
+    <button onclick="changecolor()">Click</button>
+    <button onclick="changecolor1()">Click</button>
+    <script>
+        function changecolor(){
+            let square=document.getElementById("square");
+            square.style.backgroundColor="green";
+        }
+        function changecolor1(){
+            let square1=document.getElementById("square");
+            square1.style.backgroundColor="pink";
+        }
+    </script>
+
+ 
+</body>
+</html>

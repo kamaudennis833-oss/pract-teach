@@ -1,0 +1,188 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            padding: 20px;
+            line-height: 2;
+            font-family: 'Times New Roman', Times, serif;
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        h1{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bolder;
+            text-align: center;
+            text-decoration: underline;
+            padding: 10px;
+        }
+
+        .btn{
+            border: 20px;
+            border-radius: 5px;
+            padding: 20px;
+            background-color: aqua;
+        }
+        .item{
+
+            object-position: center;
+        }
+        .item-1{
+            border: 3px solid blue;
+            border-radius: 2px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+        .item-2{
+            border: 3px solid red;
+            border-radius: 2px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+        .item-3{
+            border: 3px solid blue;
+            border-radius: 2px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+        .item-4{
+            border: 3px solid red;
+            border-radius: 2px;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+        .container{
+            border: 10px solid red;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cart</h1>
+    <div id="cart-1">
+        <div class="item item-1">
+            <p>Bread</p>
+            <p>Price: Ksh 60</p>
+            <p>Description: Freshly baked bread ready for eating</p>
+            <p>Popularity: High</p>
+            <button onclick="addToCart('Bread', 60)" class="btn">Add to cart</button>
+        </div>   
+        <div class="item item-2">
+            <p>Milk</p>
+            <p>Price: Ksh 50</p>
+            <p>Description: Freshly packeted milk</p>
+            <p>Popularity: High</p>
+            <button onclick="addToCart('Milk', 50)" class="btn">Add to cart</button>
+        </div>
+        <div class="item item-3">
+            <p>Book</p>
+            <p>Price: Ksh 15</p>
+            <p>Description: Manufactured and ready for writing</p>
+            <p>Popularity: Medium</p>
+            <button onclick="addToCart('Book', 15)" class="btn">Add to cart</button>
+        </div>
+        <div class="item item-4">
+            <p>Shoes</p>
+            <p>Price: Ksh 100</p>
+            <p>Description: Sports shoes for running</p>
+            <p>Popularity: Low</p>
+            <button onclick="addToCart('Shoes', 100)" class="btn">Add to cart</button>
+        </div>
+       
+    </div>
+
+    <div class="cart">
+        
+        <p id="cart-total"><span></span>Total: </p>
+    </div>
+
+    <button onclick="payOut()" id="pay-btn" class="btn">Pay Now</button>
+
+    <div class="modal" id="modal-1">
+        <div class="container">
+            <span id="form-span">&#120;</span><br>
+
+            <label for="name">Your Name:</label>
+            <input type="text" id="name"><br>
+
+            <label for="rating">Item Rating:</label>
+            <input type="text" id="rating"><br>
+
+            <button id="pay-out">Payout</button>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price){
+            cart.push({name, price});
+
+            total +=price;
+
+            displayCart();            
+        }
+
+        
+
+        function displayCart(){
+            let html = "";
+            cart.forEach((items) => {
+                html += `
+                <div class="cart">
+                    <p>Item name: ${items.name}</p>
+                    <p>Item price: ${(items.price)}</p>
+                </div>
+                `
+            });
+        document.querySelector(".cart").innerHTML = html;
+    
+        document.getElementById("cart-total").innerHTML = total;
+        }
+
+        function payOut(){
+            if(cart === 0){
+                alert("Cart is empty");
+                return;
+            }
+            document.getElementById("modal-1").style.display = "block";
+        
+        }
+
+            document.getElementById("form-span").style.display = "none";
+            document.getElementById("modal-1").style.display = "none";
+        
+
+
+        /*let cart = new Promise((resolve, reject) => {
+            let cart = true;
+            if(cart){
+                resolve("Successfully added!!")
+            }else{
+                setTimeout(() => {
+                    reject("Not added successfully!!!")
+                }, 2000);
+            }
+        });
+
+        function cartStatus(){
+            cart
+            .then(message => console.log(message))
+            .catch(error => console.log(error));
+        }*/
+    </script>
+</body>
+</html>

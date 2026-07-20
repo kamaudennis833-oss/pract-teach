@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Food Order Example</h2>
+
+<div id="demo"></div>
+
+<script>
+let out = document.getElementById("demo");
+
+const orderPromise = new Promise((resolve, reject) => {
+
+    out.innerHTML += "🛒 Order received.<br>";
+    out.innerHTML += "👨‍🍳 Preparing your food...<br>";
+
+    setTimeout(() => {
+
+        let foodAvailable = true;
+
+        if (foodAvailable) {
+            resolve("🍔 Your order is ready!");
+        } else {
+            reject("❌ Sorry, the item is out of stock.");
+        }
+
+    }, 3000);
+
+});
+
+orderPromise
+    .then((message) => {
+        out.innerHTML += "<br>✅ Inside then():<br>";
+        out.innerHTML += message;
+    })
+    .catch((message) => {
+        out.innerHTML += "<br>❌ Inside catch():<br>";
+        out.innerHTML += message;
+    })
+    .finally(() => {
+        out.innerHTML += "<br><br>🙏 Thank you for ordering with us.";
+    });
+</script>
+
+</body>
+</html>
